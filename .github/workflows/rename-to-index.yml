@@ -1,0 +1,17 @@
+name: Rename site file to index.html
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename padmawati-gold.html to index.html
+        run: |
+          git mv padmawati-gold.html index.html
+          git config user.name "uniquova"
+          git config user.email "uniquova@users.noreply.github.com"
+          git commit -m "Rename padmawati-gold.html to index.html"
+          git push
